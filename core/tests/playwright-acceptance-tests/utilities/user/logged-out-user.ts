@@ -156,6 +156,8 @@ const collectionPlayerTitleSelector = '.oppia-collection-player-title-font';
 const collectionExplorationLinkSelector =
   '.oppia-collection-path-section > a[href*="/explore/"]';
 const mobilePathSegmentLinkSelector = '.mobile-path-segment a';
+const collectionMobilePreviewLinkSelector =
+  '.oppia-card-preview-panel a[href*="/explore/"]';
 const backToCollectionButtonSelector = '.conversation-skin-back-to-collection';
 const shareCollectionFooterSelector = '.e2e-test-share-collection-footer';
 const youtubePlayerSelector = '.e2e-test-youtube-player iframe';
@@ -2582,7 +2584,7 @@ export class LoggedOutUser extends BaseUser {
       await expect(mobileLink).toBeVisible();
       await mobileLink.click();
       const previewLink = this.page
-        .locator('.oppia-card-preview-panel a[href*="/explore/"]')
+        .locator(collectionMobilePreviewLinkSelector)
         .first();
       await expect(previewLink).toBeVisible();
       await previewLink.click();
